@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рекорды - Gaming Arcade</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🎮 Gaming Arcade</div>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="about.html">О игре</a>
+            <a href="rules.html">Правила</a>
+            <a href="leaderboard.html">Рекорды</a>
+            <a href="contact.html">Контакты</a>
+        </nav>
+    </header>
+    <main class="main">
+        <h1>Таблица рекордов</h1>
+        <div class="card">
+            <h2>Топ 10 игроков</h2>
+            <div id="leaderboard">
+                <p>Загрузка рекордов...</p>
+            </div>
+            <button onclick="displayLeaderboard()">Обновить рекорды</button>
+        </div>
+    </main>
+    <footer class="footer">
+        <p>Gaming Arcade | HTML / CSS / JS</p>
+    </footer>
+    <script>
+        function displayLeaderboard() {
+            const scores = JSON.parse(localStorage.getItem('gamingArcadeScores') || '[]');
+            const leaderboardDiv = document.getElementById('leaderboard');
+            
+            if (scores.length === 0) {
+                leaderboardDiv.innerHTML = '<p>Пока нет рекордов. Будь первым!</p>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>Место</th><th>Очки</th><th>Уровень</th><th>Дата</th></tr></thead><tbody>';
+            scores.forEach((entry, index) => {
+                html += `<tr><td>${index + 1}</td><td>${entry.score}</td><td>${entry.level}</td><td>${entry.date}</td></tr>`;
+            });
+            html += '</tbody></table>';
+            leaderboardDiv.innerHTML = html;
+        }
+        
+        // Загрузить рекорды при загрузке страницы
+        window.onload = displayLeaderboard;
+    </script>
+</body>
+</html>
